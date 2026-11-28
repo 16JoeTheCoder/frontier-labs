@@ -12,7 +12,9 @@ dist/
 .wrangler/
 .dev.vars
 
-# OS / Editor
+# OS / Editor / Python
 .DS_Store
 Thumbs.db
 *.log
+__pycache__/
+*.py[cod]
