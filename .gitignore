@@ -1,0 +1,18 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build outputs
+dist/
+!apps/web/dist/
+!apps/web/dist/index.html
+*.tsbuildinfo
+
+# Cloudflare Wrangler
+.wrangler/
+.dev.vars
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.log
