@@ -1,0 +1,8 @@
+{
+  "files": [],
+  "references": [
+    { "path": "./packages/frontier-protocol" },
+    { "path": "./packages/frontier-core" },
+    { "path": "./apps/worker" }
+  ]
+}

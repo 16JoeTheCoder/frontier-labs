@@ -1,0 +1,38 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "frontier-ai-lab",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-01",
+  "observability": { "enabled": true },
+
+  "assets": {
+    "directory": "../web/dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "frontier-db",
+      "database_id": "<RUN: wrangler d1 create frontier-db>",
+      "migrations_dir": "migrations"
+    }
+  ],
+
+  "r2_buckets": [
+    {
+      "binding": "R2_MEDIA",
+      "bucket_name": "frontier-media"
+    }
+  ],
+
+  "vars": {
+    "APP_ORIGIN": "https://frontier.yourdomain.com",
+    "MEDIA_PUBLIC_BASE_URL": "https://assets.yourdomain.com",
+    "GOOGLE_REDIRECT_URI": "https://frontier.yourdomain.com/api/auth/google/callback",
+    "SESSION_TTL_SECONDS": "2592000",
+    "SESSION_SLIDE_THRESHOLD_SECONDS": "1296000"
+  }
+}

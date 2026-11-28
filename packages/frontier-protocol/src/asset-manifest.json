@@ -1,0 +1,643 @@
+{
+  "version": "1.0.0",
+  "gridUnitMeters": 2.0,
+  "floorHeightMeters": 3.2,
+  "budgets": {
+    "coreJsMaxBrotliKB": 280,
+    "bootTotalMaxBrotliKB": 1350,
+    "bootBlockingAudioKB": 0,
+    "all3FloorsMaxBrotliKB": 2150,
+    "tier1AudioMaxKB": 180,
+    "maxAudioVoices": 12
+  },
+  "bundles": {
+    "boot_core": {
+      "path": "/assets/glb/boot_core.glb",
+      "tier": "boot",
+      "maxBrotliKB": 580
+    },
+    "floor1_office": {
+      "path": "/assets/glb/floor1_office.glb",
+      "tier": "boot",
+      "maxBrotliKB": 490
+    },
+    "b1_vault": {
+      "path": "/assets/glb/b1_vault.glb",
+      "tier": "tier2_stream",
+      "maxBrotliKB": 480
+    },
+    "floor2_boardroom": {
+      "path": "/assets/glb/floor2_boardroom.glb",
+      "tier": "tier2_stream",
+      "maxBrotliKB": 420
+    }
+  },
+  "models": {
+    "B1_Rack_GPUNode_42U": {
+      "displayName": "GPU Server Rack",
+      "bundle": "b1_vault",
+      "floor": "B1",
+      "maxTris": 2200,
+      "fallback": {
+        "shape": "box",
+        "dims": [
+          0.85,
+          2.15,
+          1.05
+        ],
+        "color": "#2B3240"
+      },
+      "anchors": {
+        "hit": [
+          "HIT_B1_Rack_GPUNode_42U"
+        ],
+        "status": [
+          "STATUS_LoadBar",
+          "STATUS_ThermalGlow"
+        ],
+        "anim": [
+          "ANIM_RackDoor",
+          "ANIM_RackFan_01"
+        ],
+        "sockets": [
+          "SOCKET_UI_TOP",
+          "SOCKET_TopManifold"
+        ],
+        "sfx": [
+          "SFX_RackHum"
+        ]
+      },
+      "motionId": 0.5
+    },
+    "B1_Cooling_CDU_ChillerUnit": {
+      "displayName": "Liquid Cooling Unit",
+      "bundle": "b1_vault",
+      "floor": "B1",
+      "maxTris": 1900,
+      "fallback": {
+        "shape": "box",
+        "dims": [
+          1.4,
+          1.9,
+          0.95
+        ],
+        "color": "#386890"
+      },
+      "anchors": {
+        "hit": [
+          "HIT_B1_Cooling_CDU"
+        ],
+        "status": [
+          "STATUS_CoolantGauge"
+        ],
+        "anim": [
+          "ANIM_SteamQuad"
+        ],
+        "sockets": [
+          "SOCKET_UI_TOP",
+          "SOCKET_PipeIn",
+          "SOCKET_PipeOut"
+        ],
+        "sfx": [
+          "SFX_CoolantPump"
+        ]
+      },
+      "motionId": 0.75
+    },
+    "B1_Overhead_Busway_Junction": {
+      "displayName": "Power & Coolant Busway",
+      "bundle": "b1_vault",
+      "floor": "B1",
+      "maxTris": 950,
+      "fallback": {
+        "shape": "box",
+        "dims": [
+          2.0,
+          0.35,
+          0.5
+        ],
+        "color": "#5C6672"
+      },
+      "anchors": {
+        "hit": [],
+        "status": [
+          "STATUS_PowerFlow"
+        ],
+        "anim": [],
+        "sockets": [
+          "SOCKET_DropWhip_01"
+        ],
+        "sfx": []
+      },
+      "motionId": 0.0
+    },
+    "F1_Desk_StandingDual": {
+      "displayName": "Researcher Workstation",
+      "bundle": "floor1_office",
+      "floor": "F1",
+      "maxTris": 1150,
+      "fallback": {
+        "shape": "box",
+        "dims": [
+          1.6,
+          0.76,
+          0.8
+        ],
+        "color": "#C9A27A"
+      },
+      "anchors": {
+        "hit": [
+          "HIT_F1_Desk_StandingDual"
+        ],
+        "status": [
+          "STATUS_MonitorScreen"
+        ],
+        "anim": [],
+        "sockets": [
+          "SOCKET_UI_TOP",
+          "SOCKET_DeskClutter_01",
+          "SOCKET_DeskClutter_02",
+          "SOCKET_DeskClutter_03",
+          "SOCKET_SeatAnchor"
+        ],
+        "sfx": [
+          "SFX_KeyClack"
+        ]
+      },
+      "motionId": 0.0
+    },
+    "F1_Espresso_Station": {
+      "displayName": "Espresso Bar",
+      "bundle": "floor1_office",
+      "floor": "F1",
+      "maxTris": 1600,
+      "fallback": {
+        "shape": "box",
+        "dims": [
+          1.5,
+          1.25,
+          0.7
+        ],
+        "color": "#B84A39"
+      },
+      "anchors": {
+        "hit": [
+          "HIT_F1_Espresso_Station"
+        ],
+        "status": [
+          "STATUS_BrewLamp"
+        ],
+        "anim": [
+          "ANIM_SteamQuad"
+        ],
+        "sockets": [
+          "SOCKET_UI_TOP",
+          "SOCKET_BaristaSpot"
+        ],
+        "sfx": [
+          "SFX_EspressoSteam"
+        ]
+      },
+      "motionId": 0.75
+    },
+    "F1_WarRoom_HuddlePod": {
+      "displayName": "Glass Huddle Pod",
+      "bundle": "floor1_office",
+      "floor": "F1",
+      "maxTris": 1500,
+      "fallback": {
+        "shape": "box",
+        "dims": [
+          2.0,
+          2.35,
+          1.6
+        ],
+        "color": "#7FA4B8"
+      },
+      "anchors": {
+        "hit": [
+          "HIT_F1_WarRoom_HuddlePod"
+        ],
+        "status": [
+          "STATUS_PodOccupiedLight"
+        ],
+        "anim": [
+          "ANIM_PodDoor"
+        ],
+        "sockets": [
+          "SOCKET_UI_TOP",
+          "SOCKET_PodSeat_01",
+          "SOCKET_PodSeat_02"
+        ],
+        "sfx": [
+          "SFX_HuddleMurmur"
+        ]
+      },
+      "motionId": 0.0
+    },
+    "F1_Whiteboard_Rolling": {
+      "displayName": "Sprint Whiteboard",
+      "bundle": "floor1_office",
+      "floor": "F1",
+      "maxTris": 750,
+      "fallback": {
+        "shape": "box",
+        "dims": [
+          1.5,
+          1.85,
+          0.55
+        ],
+        "color": "#E8ECEF"
+      },
+      "anchors": {
+        "hit": [
+          "HIT_F1_Whiteboard_Rolling"
+        ],
+        "status": [
+          "STATUS_SprintNotes"
+        ],
+        "anim": [],
+        "sockets": [
+          "SOCKET_UI_TOP"
+        ],
+        "sfx": [
+          "SFX_MarkerWrite"
+        ]
+      },
+      "motionId": 0.0
+    },
+    "F2_BoardTable_Cantilever": {
+      "displayName": "Executive Board Table",
+      "bundle": "floor2_boardroom",
+      "floor": "F2",
+      "maxTris": 1400,
+      "fallback": {
+        "shape": "box",
+        "dims": [
+          3.8,
+          0.76,
+          1.4
+        ],
+        "color": "#5E3F2C"
+      },
+      "anchors": {
+        "hit": [
+          "HIT_F2_BoardTable_Cantilever"
+        ],
+        "status": [
+          "STATUS_TableGlowStrip"
+        ],
+        "anim": [],
+        "sockets": [
+          "SOCKET_UI_TOP",
+          "SOCKET_BoardSeat_01",
+          "SOCKET_BoardSeat_02",
+          "SOCKET_BoardSeat_03",
+          "SOCKET_BoardSeat_04"
+        ],
+        "sfx": []
+      },
+      "motionId": 0.0
+    },
+    "F2_Pendant_SculpturalRing": {
+      "displayName": "Boardroom Halo Light",
+      "bundle": "floor2_boardroom",
+      "floor": "F2",
+      "maxTris": 650,
+      "fallback": {
+        "shape": "cylinder",
+        "dims": [
+          1.8,
+          0.14,
+          1.8
+        ],
+        "color": "#D4AF37"
+      },
+      "anchors": {
+        "hit": [],
+        "status": [
+          "STATUS_HaloDimmer"
+        ],
+        "anim": [],
+        "sockets": [],
+        "sfx": []
+      },
+      "motionId": 0.0
+    },
+    "F2_Window_SFBayPanorama": {
+      "displayName": "SF Bay Panorama Window",
+      "bundle": "floor2_boardroom",
+      "floor": "F2",
+      "maxTris": 1100,
+      "fallback": {
+        "shape": "box",
+        "dims": [
+          4.0,
+          3.0,
+          0.25
+        ],
+        "color": "#89B6D4"
+      },
+      "anchors": {
+        "hit": [],
+        "status": [],
+        "anim": [],
+        "sockets": [],
+        "sfx": [
+          "SFX_CityAmbient"
+        ]
+      },
+      "motionId": 0.0
+    },
+    "SK_Char_BaseBody": {
+      "displayName": "Staff Base Rig",
+      "bundle": "boot_core",
+      "floor": "SHARED",
+      "maxTris": 2400,
+      "fallback": {
+        "shape": "capsule",
+        "dims": [
+          0.46,
+          1.72,
+          0.34
+        ],
+        "color": "#E0C3A8"
+      },
+      "anchors": {
+        "hit": [
+          "HIT_Char_Root"
+        ],
+        "status": [],
+        "anim": [],
+        "sockets": [
+          "SOCKET_UI_TOP",
+          "SOCKET_Head",
+          "SOCKET_Chest",
+          "SOCKET_HandR",
+          "SOCKET_HandL"
+        ],
+        "sfx": [
+          "SFX_FootstepRoot"
+        ]
+      },
+      "motionId": 0.5
+    },
+    "Char_Role_Researcher": {
+      "displayName": "AI Researcher",
+      "bundle": "boot_core",
+      "floor": "SHARED",
+      "maxTris": 1100,
+      "fallback": {
+        "shape": "box",
+        "dims": [
+          0.5,
+          0.72,
+          0.36
+        ],
+        "color": "#3E6B89"
+      },
+      "anchors": {
+        "hit": [],
+        "status": [],
+        "anim": [],
+        "sockets": [
+          "SOCKET_Chest",
+          "SOCKET_Head",
+          "SOCKET_HandR"
+        ],
+        "sfx": []
+      },
+      "motionId": 0.0
+    },
+    "Char_Role_InfraEngineer": {
+      "displayName": "Systems Engineer",
+      "bundle": "boot_core",
+      "floor": "SHARED",
+      "maxTris": 1100,
+      "fallback": {
+        "shape": "box",
+        "dims": [
+          0.5,
+          0.72,
+          0.36
+        ],
+        "color": "#3A5A40"
+      },
+      "anchors": {
+        "hit": [],
+        "status": [],
+        "anim": [],
+        "sockets": [
+          "SOCKET_Chest",
+          "SOCKET_HandR"
+        ],
+        "sfx": []
+      },
+      "motionId": 0.0
+    },
+    "Char_Role_SafetyLead": {
+      "displayName": "Safety Lead",
+      "bundle": "boot_core",
+      "floor": "SHARED",
+      "maxTris": 950,
+      "fallback": {
+        "shape": "box",
+        "dims": [
+          0.48,
+          0.7,
+          0.34
+        ],
+        "color": "#9B5DE5"
+      },
+      "anchors": {
+        "hit": [],
+        "status": [],
+        "anim": [],
+        "sockets": [
+          "SOCKET_Chest",
+          "SOCKET_Head",
+          "SOCKET_HandR"
+        ],
+        "sfx": []
+      },
+      "motionId": 0.0
+    },
+    "Char_Role_BoardMember": {
+      "displayName": "Board Member",
+      "bundle": "boot_core",
+      "floor": "SHARED",
+      "maxTris": 1150,
+      "fallback": {
+        "shape": "box",
+        "dims": [
+          0.52,
+          0.76,
+          0.36
+        ],
+        "color": "#262A34"
+      },
+      "anchors": {
+        "hit": [],
+        "status": [],
+        "anim": [],
+        "sockets": [
+          "SOCKET_Chest",
+          "SOCKET_HandR"
+        ],
+        "sfx": []
+      },
+      "motionId": 0.0
+    },
+    "F1_Clutter_Tier1_Scrappy": {
+      "displayName": "Seed Desk Clutter",
+      "bundle": "floor1_office",
+      "floor": "F1",
+      "maxTris": 240,
+      "fallback": {
+        "shape": "box",
+        "dims": [
+          0.28,
+          0.16,
+          0.22
+        ],
+        "color": "#D96B43"
+      },
+      "anchors": {
+        "hit": [],
+        "status": [],
+        "anim": [],
+        "sockets": [],
+        "sfx": []
+      },
+      "motionId": 0.0
+    },
+    "F1_Clutter_Tier2_SeriesA": {
+      "displayName": "Series A Desk Clutter",
+      "bundle": "floor1_office",
+      "floor": "F1",
+      "maxTris": 300,
+      "fallback": {
+        "shape": "box",
+        "dims": [
+          0.3,
+          0.2,
+          0.22
+        ],
+        "color": "#5E8C61"
+      },
+      "anchors": {
+        "hit": [],
+        "status": [],
+        "anim": [],
+        "sockets": [],
+        "sfx": []
+      },
+      "motionId": 0.0
+    },
+    "F1_Clutter_Tier3_Unicorn": {
+      "displayName": "Frontier Desk Clutter",
+      "bundle": "floor1_office",
+      "floor": "F1",
+      "maxTris": 350,
+      "fallback": {
+        "shape": "box",
+        "dims": [
+          0.32,
+          0.28,
+          0.24
+        ],
+        "color": "#D4AF37"
+      },
+      "anchors": {
+        "hit": [],
+        "status": [],
+        "anim": [],
+        "sockets": [],
+        "sfx": []
+      },
+      "motionId": 0.0
+    }
+  },
+  "audio": {
+    "sfx_core_pack": {
+      "tier": "tier1_audio",
+      "bus": "foley",
+      "priority": 1,
+      "webm": "audio/tier1/sfx_core_pack.v1.webm",
+      "m4a": "audio/tier1/sfx_core_pack.v1.m4a",
+      "playback": "buffer_sprite"
+    },
+    "chatter_sprite": {
+      "tier": "tier2_stream",
+      "bus": "chatter",
+      "priority": 2,
+      "webm": "audio/tier2/chatter_sprite.v1.webm",
+      "m4a": "audio/tier2/chatter_sprite.v1.m4a",
+      "playback": "buffer_sprite"
+    },
+    "ambience_b1_vault": {
+      "tier": "tier2_stream",
+      "bus": "ambient",
+      "priority": 3,
+      "webm": "audio/tier2/amb_b1_vault.v1.webm",
+      "m4a": "audio/tier2/amb_b1_vault.v1.m4a",
+      "playback": "media_element_stream"
+    },
+    "ambience_f1_office": {
+      "tier": "tier2_stream",
+      "bus": "ambient",
+      "priority": 3,
+      "webm": "audio/tier2/amb_f1_office.v1.webm",
+      "m4a": "audio/tier2/amb_f1_office.v1.m4a",
+      "playback": "media_element_stream"
+    },
+    "ambience_f2_boardroom": {
+      "tier": "tier2_stream",
+      "bus": "ambient",
+      "priority": 3,
+      "webm": "audio/tier2/amb_f2_boardroom.v1.webm",
+      "m4a": "audio/tier2/amb_f2_boardroom.v1.m4a",
+      "playback": "media_element_stream"
+    },
+    "music_calm_build": {
+      "tier": "tier2_stream",
+      "bus": "music",
+      "priority": 3,
+      "webm": "audio/tier2/mus_calm_build.v1.webm",
+      "m4a": "audio/tier2/mus_calm_build.v1.m4a",
+      "playback": "media_element_stream"
+    },
+    "music_training_flow": {
+      "tier": "tier2_stream",
+      "bus": "music",
+      "priority": 3,
+      "webm": "audio/tier2/mus_training_flow.v1.webm",
+      "m4a": "audio/tier2/mus_training_flow.v1.m4a",
+      "playback": "media_element_stream"
+    },
+    "music_crunch_pulse": {
+      "tier": "tier2_stream",
+      "bus": "music",
+      "priority": 3,
+      "webm": "audio/tier2/mus_crunch_pulse.v1.webm",
+      "m4a": "audio/tier2/mus_crunch_pulse.v1.m4a",
+      "playback": "media_element_stream"
+    },
+    "music_crisis_tension": {
+      "tier": "tier2_stream",
+      "bus": "music",
+      "priority": 0,
+      "webm": "audio/tier2/mus_crisis_tension.v1.webm",
+      "m4a": "audio/tier2/mus_crisis_tension.v1.m4a",
+      "playback": "media_element_stream"
+    },
+    "music_breakthrough_stinger": {
+      "tier": "tier2_stream",
+      "bus": "music",
+      "priority": 0,
+      "webm": "audio/tier2/mus_breakthrough.v1.webm",
+      "m4a": "audio/tier2/mus_breakthrough.v1.m4a",
+      "playback": "buffer_sprite"
+    }
+  }
+}
