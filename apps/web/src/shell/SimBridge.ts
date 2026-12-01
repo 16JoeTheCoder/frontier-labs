@@ -8,28 +8,46 @@ import {
   GLOSSARY,
   PERF_CAPS,
   type AnchoredActionCard,
+  type CausalDriver,
+  type CloudSettings,
   type Command,
   type FloorId,
+  type KpiId,
   type SaveEnvelope,
   type SimSnapshot,
 } from '@frontier/protocol';
 import {
   BOARD_ENTITY_ID,
   BOARD_NUMERIC_ID,
+  createDefaultCloudSettings,
   createSimBuffers,
   createSimulation,
   deserializeSave,
   dispatchCommand,
   getAnchoredActionCard,
+  getKpiDrivers as coreGetKpiDrivers,
+  migrateSave,
   previewCommand,
   publishSnapshot,
   serializeSave,
   stepFixed,
+  type CrisisKind,
   type SerializedSimState,
   type SimSpeed,
   type SimState,
 } from '@frontier/core';
-import type { ISimBridge, SnapshotListener } from './types.js';
+import type { ActiveCrisisInfo, ISimBridge, SnapshotListener } from './types.js';
+
+const CRISIS_GLOSSARY_LOOKUP: Readonly<
+  Record<CrisisKind, { readonly headline: string; readonly hoverWhy: string }>
+> = {
+  RACK_OVERHEATING: GLOSSARY.crises.rackOverheating,
+  POWER_OUTAGE: GLOSSARY.crises.powerOutage,
+  AI_GONE_ROGUE: GLOSSARY.crises.aiGoneRogue,
+  TEAM_BURNOUT: GLOSSARY.crises.teamBurnout,
+  BOARD_PANIC: GLOSSARY.crises.boardPanic,
+  RIVAL_BREAKTHROUGH: GLOSSARY.crises.rivalBreakthrough,
+};
 
 /** Fixed simulation tick interval at 1x speed (4 ticks/sec -> 6s per lab day). */
 export const FIXED_TICK_SEC = 0.25 as const;
@@ -44,6 +62,7 @@ export interface SimBridgeOptions {
 
 export class SimBridge implements ISimBridge {
   private state: SimState;
+  private cloudSettings: CloudSettings;
   private latestSnapshot: Readonly<SimSnapshot>;
   private readonly listeners: SnapshotListener[] = [];
   private accumulatorSec = 0;
@@ -69,6 +88,7 @@ export class SimBridge implements ISimBridge {
     if (options.initialSpeed !== undefined) {
       this.state.simSpeed = options.initialSpeed;
     }
+    this.cloudSettings = createDefaultCloudSettings(this.state.onboardingMask);
     this.latestSnapshot = publishSnapshot(this.state);
 
     if (typeof document !== 'undefined') {
@@ -176,6 +196,76 @@ export class SimBridge implements ISimBridge {
 
   public getActionCard(entityId: string): AnchoredActionCard | null {
     return getAnchoredActionCard(this.state, entityId, previewCommand);
+  }
+
+  public getKpiDrivers(kpi: KpiId): readonly CausalDriver[] {
+    return coreGetKpiDrivers(this.state, kpi);
+  }
+
+  public getActiveCrises(): readonly ActiveCrisisInfo[] {
+    const out: ActiveCrisisInfo[] = [];
+    for (let i = 0; i < this.state.crises.length; i++) {
+      const c = this.state.crises[i];
+      if (!c || !c.active) {
+        continue;
+      }
+      const entry = CRISIS_GLOSSARY_LOOKUP[c.kind];
+      out.push({
+        id: c.id,
+        kind: c.kind,
+        severity: c.severity,
+        floorId: c.floorId,
+        entityId: c.entityId,
+        headline: entry.headline,
+        whyItMatters: entry.hoverWhy,
+      });
+    }
+    return out;
+  }
+
+  public getCloudSettings(): CloudSettings {
+    if (this.cloudSettings.onboardingMilestonesMask !== this.state.onboardingMask) {
+      this.cloudSettings = {
+        ...this.cloudSettings,
+        onboardingMilestonesMask: this.state.onboardingMask,
+      };
+    }
+    return this.cloudSettings;
+  }
+
+  public updateCloudSettings(patch: Partial<CloudSettings>): CloudSettings {
+    const cur = this.getCloudSettings();
+    const next: CloudSettings = {
+      schemaVersion: 2,
+      updatedAtUtc: new Date().toISOString(),
+      hasCompletedFirstLaunchSetup:
+        patch.hasCompletedFirstLaunchSetup ?? cur.hasCompletedFirstLaunchSetup,
+      onboardingMilestonesMask:
+        patch.onboardingMilestonesMask ?? this.state.onboardingMask,
+      theme: patch.theme ? { ...cur.theme, ...patch.theme } : cur.theme,
+      controls: patch.controls
+        ? {
+            ...cur.controls,
+            ...patch.controls,
+            keybinds: patch.controls.keybinds
+              ? { ...cur.controls.keybinds, ...patch.controls.keybinds }
+              : cur.controls.keybinds,
+            protectedKeys: ['Escape'],
+          }
+        : cur.controls,
+      accessibility: patch.accessibility
+        ? { ...cur.accessibility, ...patch.accessibility }
+        : cur.accessibility,
+      saves: patch.saves
+        ? {
+            ...cur.saves,
+            ...patch.saves,
+            ironmanRollingSlots: 3,
+          }
+        : cur.saves,
+    };
+    this.cloudSettings = next;
+    return next;
   }
 
   /**
@@ -304,10 +394,15 @@ export class SimBridge implements ISimBridge {
     return null;
   }
 
-  public exportSave(slotId = 'slot-1', rev = 1): SaveEnvelope<SerializedSimState> {
+  public exportSave(
+    slotId = 'main',
+    rev = 0,
+    cloudSettings?: CloudSettings,
+  ): SaveEnvelope<SerializedSimState> {
     return serializeSave(this.state, {
       slotId,
       rev,
+      cloudSettings: cloudSettings ?? this.getCloudSettings(),
       updatedAt: Date.now(),
     });
   }
@@ -319,6 +414,13 @@ export class SimBridge implements ISimBridge {
     if (!this.state.buffers) {
       this.state.buffers = createSimBuffers();
     }
+    const parsed: unknown =
+      typeof envelope === 'string' ? (JSON.parse(envelope) as unknown) : envelope;
+    const migrated = migrateSave(parsed);
+    this.cloudSettings = {
+      ...migrated.cloudSettings,
+      onboardingMilestonesMask: this.state.onboardingMask,
+    };
     this.accumulatorSec = 0;
     this.latestSnapshot = publishSnapshot(this.state);
     this.notifyListeners();

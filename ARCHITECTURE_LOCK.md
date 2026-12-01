@@ -68,8 +68,8 @@ frontier-ai-lab/
 7. **Zero Heavy WebGL2 Traps (Handoffs 2–4)**: Ban `CSS2DRenderer`, `EffectComposer`/`OutlinePass` on `LOW` tier, mesh `Raycaster`, per-entity `Material.clone()`, and raw `bpy.ops.mesh.primitive_cube_add()`.
 
 ## 6. Frozen Budgets, Shader & Asset Specs (Handoffs 2–4)
-- **Brotli Caps**: Core JS `≤ 280 KB`; Boot 3D + Atlas `≤ 1.07 MB`; Blocking Audio `0 KB`; **Total Boot `≤ 1.35 MB`** (`< 3s` TTP); All 3 Floors 3D `≤ 2.15 MB`; Tier 1 post-frame SFX `≤ 180 KB`; Save payload `≤ 64 KB`.
+- **Brotli Caps (Updated Handoff 3 CEO Variance)**: Core JS `≤ 380 KB` (`389,120 B`); Boot 3D (`boot_core.glb` `≤ 580 KB`, `floor1_office.glb` `≤ 490 KB`); Blocking Audio `0 KB`; **Total Boot `≤ 1.50 MB` (`1,536,000 B`)** (`< 3s` TTP); All 3 Floors 3D `≤ 2.15 MB`; Tier 1 post-frame SFX `≤ 180 KB`; Save payload `≤ 64 KB`.
 - **6-Prefix GLB Node Schema**: `GEO_*` (`MAT_PALETTE`, `MAT_EMISSIVE`, `MAT_GLASS`, `MAT_SCREEN`), `HIT_*` (+15–20% padded trackpad collider), `STATUS_*`, `ANIM_*`, `SOCKET_*` (includes `SOCKET_UI_TOP`), `SFX_*`.
 - **`COLOR_0` RGBA**: `R` = Cavity AO, `G` = Edge Curvature, `B` = Vertical Gradient, `A` = GPU Motion ID (`0.00` static, `0.25` sway/fan, `0.50` staff bob/spin, `0.75` steam/hum).
 - **`UV0` External Palettes (0 Embedded Textures)**: `T_Frontier_Palette_256.png` (`SRGBColorSpace`, 16×16 dual-tone gradients + `64×128` terminal strip) + `T_Frontier_Surface_256.png` (`NoColorSpace`, glTF 2.0 `G=Roughness, B=Metalness`).
-- **Lean Test Cap**: Exactly **4 high-signal tests** in Handoff 1 (`< 6s` total). Zero test bloat.
+- **Lean Test Cap**: 4 Handoff 1 suites + at most 1 lean Handoff 3 unit test (`apps/web/src/sync/SyncClient.test.ts` — 5 suites max total). Zero Playwright/DOM snapshot bloat.

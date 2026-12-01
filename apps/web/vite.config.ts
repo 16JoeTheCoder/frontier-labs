@@ -4,10 +4,10 @@ import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
 const LIMITS = {
-  jsBootBytes: 280 * 1024,     // 280 KB exact
+  jsBootBytes: 380 * 1024,     // 380 KB exact (Handoff 3 HUD + Sync bump)
   bootCoreBytes: 580 * 1024,   // 580 KB exact
   floor1Bytes: 490 * 1024,     // 490 KB exact
-  totalBootBytes: 1350 * 1024, // 1,350 KB exact
+  totalBootBytes: 1500 * 1024, // 1,500 KB exact (Handoff 3 bump)
   bootAudioBytes: 0,           // 0 KB boot audio
 };
 
@@ -58,7 +58,7 @@ function bootBudgetGatePlugin(): Plugin {
       if (bootAudio > LIMITS.bootAudioBytes) errors.push(`Boot audio ${bootAudio}B > 0B (move audio to R2!)`);
 
       console.log(
-        `[BOOT BUDGET] JS(br): ${(bootJs / 1024).toFixed(1)}KB | boot_core(br): ${(bootCore / 1024).toFixed(1)}KB | floor1(br): ${(floor1 / 1024).toFixed(1)}KB | Total: ${(totalBoot / 1024).toFixed(1)}KB / 1350KB`
+        `[BOOT BUDGET] JS(br): ${(bootJs / 1024).toFixed(1)}KB | boot_core(br): ${(bootCore / 1024).toFixed(1)}KB | floor1(br): ${(floor1 / 1024).toFixed(1)}KB | Total: ${(totalBoot / 1024).toFixed(1)}KB / 1500KB`
       );
       if (errors.length) {
         throw new Error(`BOOT BUDGET EXCEEDED:\n - ${errors.join('\n - ')}`);
@@ -78,6 +78,7 @@ export default defineConfig({
       output: {
         manualChunks: {
           three: ['three'],
+          preact: ['preact', '@preact/signals'],
         },
       },
     },
