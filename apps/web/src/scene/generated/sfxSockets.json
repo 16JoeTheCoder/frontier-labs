@@ -1,0 +1,120 @@
+{
+  "version": "1.0.0",
+  "count": 8,
+  "anchors": {
+    "SFX_RackHum": {
+      "anchorId": "SFX_RackHum",
+      "modelId": "B1_Rack_GPUNode_42U",
+      "bundle": "b1_vault",
+      "floor": "B1",
+      "localOffset": [
+        0,
+        1.15,
+        0.337
+      ]
+    },
+    "SFX_CoolantPump": {
+      "anchorId": "SFX_CoolantPump",
+      "modelId": "B1_Cooling_CDU_ChillerUnit",
+      "bundle": "b1_vault",
+      "floor": "B1",
+      "localOffset": [
+        0.2,
+        0.78,
+        0.2
+      ]
+    },
+    "SFX_KeyClack": {
+      "anchorId": "SFX_KeyClack",
+      "modelId": "F1_Desk_StandingDual",
+      "bundle": "floor1_office",
+      "floor": "F1",
+      "localOffset": [
+        -0.04,
+        0.79,
+        0.14
+      ]
+    },
+    "SFX_EspressoSteam": {
+      "anchorId": "SFX_EspressoSteam",
+      "modelId": "F1_Espresso_Station",
+      "bundle": "floor1_office",
+      "floor": "F1",
+      "localOffset": [
+        0.16,
+        1.0444,
+        0.18
+      ]
+    },
+    "SFX_HuddleMurmur": {
+      "anchorId": "SFX_HuddleMurmur",
+      "modelId": "F1_WarRoom_HuddlePod",
+      "bundle": "floor1_office",
+      "floor": "F1",
+      "localOffset": [
+        0,
+        1.25,
+        -0.005
+      ]
+    },
+    "SFX_MarkerWrite": {
+      "anchorId": "SFX_MarkerWrite",
+      "modelId": "F1_Whiteboard_Rolling",
+      "bundle": "floor1_office",
+      "floor": "F1",
+      "localOffset": [
+        0,
+        1.336,
+        0.04
+      ]
+    },
+    "SFX_CityAmbient": {
+      "anchorId": "SFX_CityAmbient",
+      "modelId": "F2_Window_SFBayPanorama",
+      "bundle": "floor2_boardroom",
+      "floor": "F2",
+      "localOffset": [
+        0,
+        1.5,
+        0.06
+      ]
+    },
+    "SFX_FootstepRoot": {
+      "anchorId": "SFX_FootstepRoot",
+      "modelId": "SK_Char_BaseBody",
+      "bundle": "boot_core",
+      "floor": "SHARED",
+      "localOffset": [
+        0,
+        0.0395,
+        -0.0067
+      ]
+    }
+  },
+  "byModel": {
+    "B1_Rack_GPUNode_42U": [
+      "SFX_RackHum"
+    ],
+    "B1_Cooling_CDU_ChillerUnit": [
+      "SFX_CoolantPump"
+    ],
+    "F1_Desk_StandingDual": [
+      "SFX_KeyClack"
+    ],
+    "F1_Espresso_Station": [
+      "SFX_EspressoSteam"
+    ],
+    "F1_WarRoom_HuddlePod": [
+      "SFX_HuddleMurmur"
+    ],
+    "F1_Whiteboard_Rolling": [
+      "SFX_MarkerWrite"
+    ],
+    "F2_Window_SFBayPanorama": [
+      "SFX_CityAmbient"
+    ],
+    "SK_Char_BaseBody": [
+      "SFX_FootstepRoot"
+    ]
+  }
+}

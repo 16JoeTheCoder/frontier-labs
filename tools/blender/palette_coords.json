@@ -1,0 +1,290 @@
+{
+  "ARCH_CONCRETE_B1": {
+    "col": 0,
+    "row": 0,
+    "uMin": 0.005859,
+    "uMax": 0.056641,
+    "vMin": 0.943359,
+    "vMax": 0.994141
+  },
+  "ARCH_WALL_PLASTER": {
+    "col": 1,
+    "row": 0,
+    "uMin": 0.068359,
+    "uMax": 0.119141,
+    "vMin": 0.943359,
+    "vMax": 0.994141
+  },
+  "ARCH_OAK_F1": {
+    "col": 2,
+    "row": 0,
+    "uMin": 0.130859,
+    "uMax": 0.181641,
+    "vMin": 0.943359,
+    "vMax": 0.994141
+  },
+  "ARCH_SLATE_F2": {
+    "col": 3,
+    "row": 0,
+    "uMin": 0.193359,
+    "uMax": 0.244141,
+    "vMin": 0.943359,
+    "vMax": 0.994141
+  },
+  "ARCH_MULLION_DARK": {
+    "col": 4,
+    "row": 0,
+    "uMin": 0.255859,
+    "uMax": 0.306641,
+    "vMin": 0.943359,
+    "vMax": 0.994141
+  },
+  "ARCH_BRICK_SF": {
+    "col": 5,
+    "row": 0,
+    "uMin": 0.318359,
+    "uMax": 0.369141,
+    "vMin": 0.943359,
+    "vMax": 0.994141
+  },
+  "B1_RACK_CHASSIS": {
+    "col": 0,
+    "row": 2,
+    "uMin": 0.005859,
+    "uMax": 0.056641,
+    "vMin": 0.818359,
+    "vMax": 0.869141
+  },
+  "B1_RACK_RECESS": {
+    "col": 1,
+    "row": 2,
+    "uMin": 0.068359,
+    "uMax": 0.119141,
+    "vMin": 0.818359,
+    "vMax": 0.869141
+  },
+  "B1_COOLANT_COLD": {
+    "col": 2,
+    "row": 2,
+    "uMin": 0.130859,
+    "uMax": 0.181641,
+    "vMin": 0.818359,
+    "vMax": 0.869141
+  },
+  "B1_COOLANT_HOT": {
+    "col": 3,
+    "row": 2,
+    "uMin": 0.193359,
+    "uMax": 0.244141,
+    "vMin": 0.818359,
+    "vMax": 0.869141
+  },
+  "B1_BUSWAY_STEEL": {
+    "col": 4,
+    "row": 2,
+    "uMin": 0.255859,
+    "uMax": 0.306641,
+    "vMin": 0.818359,
+    "vMax": 0.869141
+  },
+  "B1_HAZARD_AMBER": {
+    "col": 5,
+    "row": 2,
+    "uMin": 0.318359,
+    "uMax": 0.369141,
+    "vMin": 0.818359,
+    "vMax": 0.869141
+  },
+  "F1_DESK_MAPLE": {
+    "col": 0,
+    "row": 4,
+    "uMin": 0.005859,
+    "uMax": 0.056641,
+    "vMin": 0.693359,
+    "vMax": 0.744141
+  },
+  "F1_FRAME_MATTE_BLK": {
+    "col": 1,
+    "row": 4,
+    "uMin": 0.068359,
+    "uMax": 0.119141,
+    "vMin": 0.693359,
+    "vMax": 0.744141
+  },
+  "F1_ESPRESSO_RED": {
+    "col": 2,
+    "row": 4,
+    "uMin": 0.130859,
+    "uMax": 0.181641,
+    "vMin": 0.693359,
+    "vMax": 0.744141
+  },
+  "F1_CHROME_BRUSHED": {
+    "col": 3,
+    "row": 4,
+    "uMin": 0.193359,
+    "uMax": 0.244141,
+    "vMin": 0.693359,
+    "vMax": 0.744141
+  },
+  "F1_HUDDLE_FELT": {
+    "col": 4,
+    "row": 4,
+    "uMin": 0.255859,
+    "uMax": 0.306641,
+    "vMin": 0.693359,
+    "vMax": 0.744141
+  },
+  "F1_MONSTERA_LEAF": {
+    "col": 5,
+    "row": 4,
+    "uMin": 0.318359,
+    "uMax": 0.369141,
+    "vMin": 0.693359,
+    "vMax": 0.744141
+  },
+  "F2_WALNUT_DARK": {
+    "col": 0,
+    "row": 6,
+    "uMin": 0.005859,
+    "uMax": 0.056641,
+    "vMin": 0.568359,
+    "vMax": 0.619141
+  },
+  "F2_BRASS_SATIN": {
+    "col": 1,
+    "row": 6,
+    "uMin": 0.068359,
+    "uMax": 0.119141,
+    "vMin": 0.568359,
+    "vMax": 0.619141
+  },
+  "F2_LEATHER_COGNAC": {
+    "col": 2,
+    "row": 6,
+    "uMin": 0.130859,
+    "uMax": 0.181641,
+    "vMin": 0.568359,
+    "vMax": 0.619141
+  },
+  "F2_BAY_HORIZON": {
+    "col": 3,
+    "row": 6,
+    "uMin": 0.193359,
+    "uMax": 0.244141,
+    "vMin": 0.568359,
+    "vMax": 0.619141
+  },
+  "CHAR_SKIN_01": {
+    "col": 0,
+    "row": 8,
+    "uMin": 0.005859,
+    "uMax": 0.056641,
+    "vMin": 0.443359,
+    "vMax": 0.494141
+  },
+  "CHAR_SKIN_02": {
+    "col": 1,
+    "row": 8,
+    "uMin": 0.068359,
+    "uMax": 0.119141,
+    "vMin": 0.443359,
+    "vMax": 0.494141
+  },
+  "CHAR_SKIN_03": {
+    "col": 2,
+    "row": 8,
+    "uMin": 0.130859,
+    "uMax": 0.181641,
+    "vMin": 0.443359,
+    "vMax": 0.494141
+  },
+  "CHAR_SKIN_04": {
+    "col": 3,
+    "row": 8,
+    "uMin": 0.193359,
+    "uMax": 0.244141,
+    "vMin": 0.443359,
+    "vMax": 0.494141
+  },
+  "CHAR_HOODIE_BLUE": {
+    "col": 4,
+    "row": 8,
+    "uMin": 0.255859,
+    "uMax": 0.306641,
+    "vMin": 0.443359,
+    "vMax": 0.494141
+  },
+  "CHAR_VEST_OLIVE": {
+    "col": 5,
+    "row": 8,
+    "uMin": 0.318359,
+    "uMax": 0.369141,
+    "vMin": 0.443359,
+    "vMax": 0.494141
+  },
+  "CHAR_SAFETY_PLUM": {
+    "col": 6,
+    "row": 8,
+    "uMin": 0.380859,
+    "uMax": 0.431641,
+    "vMin": 0.443359,
+    "vMax": 0.494141
+  },
+  "CHAR_BLAZER_CHARCOAL": {
+    "col": 7,
+    "row": 8,
+    "uMin": 0.443359,
+    "uMax": 0.494141,
+    "vMin": 0.443359,
+    "vMax": 0.494141
+  },
+  "EMIS_GREEN": {
+    "col": 0,
+    "row": 10,
+    "uMin": 0.005859,
+    "uMax": 0.056641,
+    "vMin": 0.318359,
+    "vMax": 0.369141
+  },
+  "EMIS_CYAN": {
+    "col": 1,
+    "row": 10,
+    "uMin": 0.068359,
+    "uMax": 0.119141,
+    "vMin": 0.318359,
+    "vMax": 0.369141
+  },
+  "EMIS_AMBER": {
+    "col": 2,
+    "row": 10,
+    "uMin": 0.130859,
+    "uMax": 0.181641,
+    "vMin": 0.318359,
+    "vMax": 0.369141
+  },
+  "EMIS_RED": {
+    "col": 3,
+    "row": 10,
+    "uMin": 0.193359,
+    "uMax": 0.244141,
+    "vMin": 0.318359,
+    "vMax": 0.369141
+  },
+  "STICKY_YELLOW": {
+    "col": 4,
+    "row": 10,
+    "uMin": 0.255859,
+    "uMax": 0.306641,
+    "vMin": 0.318359,
+    "vMax": 0.369141
+  },
+  "CLUTTER_CERAMIC": {
+    "col": 5,
+    "row": 10,
+    "uMin": 0.318359,
+    "uMax": 0.369141,
+    "vMin": 0.318359,
+    "vMax": 0.369141
+  }
+}

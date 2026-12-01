@@ -1,0 +1,27 @@
+{
+  "name": "@frontier/web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "typecheck": "tsc --noEmit",
+    "assets:build": "node ../../tools/assets/build-and-validate.mjs --build",
+    "assets:validate": "node ../../tools/assets/build-and-validate.mjs"
+  },
+  "dependencies": {
+    "@frontier/core": "workspace:*",
+    "@frontier/protocol": "workspace:*",
+    "meshoptimizer": "^0.21.0",
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "@gltf-transform/core": "^4.0.10",
+    "@gltf-transform/extensions": "^4.0.10",
+    "@gltf-transform/functions": "^4.0.10",
+    "@types/three": "^0.170.0",
+    "typescript": "^5.7.0",
+    "vite": "^6.0.0"
+  }
+}
