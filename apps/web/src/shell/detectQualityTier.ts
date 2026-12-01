@@ -64,6 +64,19 @@ export function persistQualityTier(tier: QualityTierId): QualityTierConfig {
 }
 
 /**
+ * Clears any stored manual quality tier override so AUTO hardware detection applies.
+ */
+export function clearStoredQualityTier(): void {
+  try {
+    if (typeof window !== 'undefined' && window.localStorage) {
+      window.localStorage.removeItem(QUALITY_STORAGE_KEY);
+    }
+  } catch {
+    // Ignore storage privacy errors.
+  }
+}
+
+/**
  * Pure renderer-string classifier:
  * - Intel / Iris / UHD / HD Graphics / Mesa / SwiftShader / unknown -> 'LOW'
  * - Discrete RTX / Radeon RX / Apple M2+ Pro/Max/Ultra -> 'HIGH'
@@ -195,4 +208,25 @@ export function detectQualityTier(
   glOrRenderer?: WebGLRenderingContext | WebGL2RenderingContext | string | null,
 ): QualityTierConfig {
   return detectQualityDetails(glOrRenderer).config;
+}
+
+/**
+ * Classifies the underlying GPU hardware without consulting localStorage override.
+ * Used when LocalDeviceSettings.graphics.preset is set to 'AUTO'.
+ */
+export function detectHardwareQualityTier(
+  glOrRenderer?: WebGLRenderingContext | WebGL2RenderingContext | string | null,
+): QualityTierId {
+  let rendererString = '';
+  if (typeof glOrRenderer === 'string') {
+    rendererString = glOrRenderer.trim();
+  } else if (glOrRenderer) {
+    rendererString = extractRendererFromContext(glOrRenderer);
+  } else {
+    rendererString = probeOffscreenRendererString();
+  }
+  if (rendererString.length === 0) {
+    return 'LOW';
+  }
+  return classifyRendererString(rendererString);
 }
