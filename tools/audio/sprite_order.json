@@ -1,0 +1,7 @@
+{
+  "sfx_core_pack": ["UiHoverTick", "UiPreviewWarnHum", "UiCommitDetent", "UiUndoWhoosh", "UiFloorChime",
+                    "UiCrisisPinPing", "BuildPlace", "BuildSell", "BreakerThrow", "CanaryEnvelope",
+                    "EspressoSteam", "WhiteboardMarker", "RackOverheatAlert", "PowerOutageAlarm",
+                    "SafetyBreachAlert", "BoardCoupSwell", "BreakthroughChime", "ShipReleaseFanfare"],
+  "chatter_sprite": ["StaffChatterCalm", "StaffChatterStressed", "StaffChatterHyped"]
+}

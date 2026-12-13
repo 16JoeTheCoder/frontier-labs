@@ -17,8 +17,10 @@ import type {
 } from '@frontier/protocol';
 import type { SerializedSimState } from '@frontier/core';
 import { SandboxDebugBar } from './debug/SandboxDebugBar.js';
+import { attachAudioDebugHooks } from './debug/audioDebugHooks.js';
 import { createSceneController } from './scene/index.js';
 import { SimBridge } from './shell/SimBridge.js';
+import { wireAudio } from './shell/audioWiring.js';
 import {
   clearStoredQualityTier,
   detectHardwareQualityTier,
@@ -320,6 +322,16 @@ async function bootFrontierApp(): Promise<void> {
 
   await scene.loadBootPack();
 
+  // Handoff 4 audio: zero boot bytes; context + fetches start on the first gesture.
+  const audio = wireAudio({
+    hudRoot,
+    scene,
+    simBridge,
+    qualityTier: initialQualityTier,
+    getLocalSettings: () => localSettings,
+  });
+  const detachAudioDebug = isPerfOverlay ? attachAudioDebugHooks(audio.engine) : null;
+
   // Step 2: Warmup shader compilation (compileAsync), hydrate save, sync initial SimSnapshot, render Frame 1
   await scene.warmupCompile();
 
@@ -380,6 +392,7 @@ async function bootFrontierApp(): Promise<void> {
       localSettings.inputDevice.laptopTrackpadMode ? 'trackpad' : 'mouse',
     );
     applyUiScaleToRoot(hudRoot, localSettings.display.uiScalePercent);
+    audio.applySettings(localSettings);
     syncDebugBarState();
   };
 
@@ -521,7 +534,7 @@ async function bootFrontierApp(): Promise<void> {
     });
   });
 
-  // Keyboard shortcuts: Space (0.25x <-> 1x), Digit1/2/3 (B1/F1/F2), KeyV (V1/V2/V3)
+  // Keyboard shortcuts: Space (0.25x <-> 1x), Digit1/2/3 (B1/F1/F2), KeyV (V1/V2/V3), KeyM (mute)
   const onKeyDown = (ev: KeyboardEvent): void => {
     if (ev.metaKey || ev.ctrlKey || ev.altKey) {
       return;
@@ -555,6 +568,11 @@ async function bootFrontierApp(): Promise<void> {
       case 'Digit3': {
         if (ev.repeat) return;
         applyFloorSwitch('floor2_boardroom');
+        return;
+      }
+      case 'KeyM': {
+        if (ev.repeat) return;
+        audio.engine.toggleMute();
         return;
       }
       case 'KeyV': {
@@ -601,6 +619,7 @@ async function bootFrontierApp(): Promise<void> {
 
     simBridge.step(clampedDtSec);
     scene.renderFrame(clampedDtSec);
+    audio.frame(clampedDtSec);
     syncAnchorMapInPlace();
     for (let i = 0; i < frameListeners.length; i++) {
       const cb = frameListeners[i];
@@ -623,6 +642,8 @@ async function bootFrontierApp(): Promise<void> {
       unmountHud();
       syncClient.dispose();
       debugBar?.dispose();
+      detachAudioDebug?.();
+      audio.dispose();
       simBridge.dispose();
       scene.dispose();
       selectionListeners.length = 0;
