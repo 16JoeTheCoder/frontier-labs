@@ -19,6 +19,7 @@ import type {
   SyncStatus,
 } from '@frontier/protocol';
 import type { CrisisKind, SerializedSimState, SimSpeed } from '@frontier/core';
+import type { SpatialEmitterSource } from '../audio/types.js';
 
 export type { SceneFloorId };
 
@@ -201,6 +202,8 @@ export interface ISceneController {
   glideToEntity?(entityId: string): void;
   getProjectedAnchors?(): readonly Readonly<ProjectedAnchor>[];
   getCameraAudioState?(): Readonly<CameraAudioState>;
+  /** Handoff 4: three-free view of scene's SpatialEmitterRegistry for spatial SFX. */
+  getSpatialEmitterRegistry?(): SpatialEmitterSource;
 
   getPickProbe(): Readonly<PickProbeInfo>;
   subscribePickProbe(listener: PickProbeListener): () => void;
